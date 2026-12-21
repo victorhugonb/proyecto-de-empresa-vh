@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TrackFlow — Logística de última milla y gestión de almacenes entre EE. UU. y España. Almacenamiento, picking, packing, envíos y devoluciones." />
+  <title>TrackFlow — Logística Inteligente para tu E-commerce</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            trackflow: {
+              50:  '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e3a5f',
+              900: '#0f1d2f',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Schema.org structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "TrackFlow",
+    "description": "Empresa de entrega de última milla y gestión de almacenes. Almacena inventario, prepara y empaqueta pedidos, los envía a través de una red de transportistas y gestiona devoluciones.",
+    "foundingDate": "2009",
+    "founder": {
+      "@type": "Person",
+      "name": "Thomas Harry"
+    },
+    "numberOfEmployees": {
+      "@type": "QuantitativeValue",
+      "minValue": 130,
+      "maxValue": 130
+    },
+    "annualRevenue": {
+      "@type": "MonetaryAmount",
+      "currency": "EUR",
+      "value": "9000000"
+    },
+    "areaServed": [
+      {
+        "@type": "Country",
+        "name": "United States"
+      },
+      {
+        "@type": "Country",
+        "name": "Spain"
+      }
+    ],
+    "location": [
+      {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Los Ángeles",
+          "addressCountry": "US"
+        },
+        "name": "Almacén Los Ángeles"
+      },
+      {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Zaragoza",
+          "addressCountry": "ES"
+        },
+        "name": "Almacén Zaragoza"
+      }
+    ],
+    "ceo": {
+      "@type": "Person",
+      "name": "Thomas Harry"
+    },
+    "cto": {
+      "@type": "Person",
+      "name": "Andrés Kim"
+    },
+    "url": "https://trackflow.com"
+  }
+  </script>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+
+  <!-- ========== HEADER ========== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100" aria-label="Encabezado principal">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4" aria-label="Navegación principal">
+      <a href="/" class="flex items-center gap-2 text-xl font-bold text-trackflow-800" aria-label="TrackFlow inicio">
+        <svg class="h-8 w-8 text-trackflow-600" fill="none" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8.5l9-5.5 9 5.5-9 5.5-9-5.5z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 15.5l9 5.5 9-5.5" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 24v-10" />
+        </svg>
+        TrackFlow
+      </a>
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+        <li><a href="#capacidades" class="hover:text-trackflow-600 transition-colors">Capacidades</a></li>
+        <li><a href="#por-que" class="hover:text-trackflow-600 transition-colors">Por qué TrackFlow</a></li>
+        <li><a href="#contacto" class="hover:text-trackflow-600 transition-colors">Contacto</a></li>
+      </ul>
+      <a
+        href="application.html"
+        class="rounded-lg bg-trackflow-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-trackflow-700 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-trackflow-600"
+        aria-label="Acceder a la aplicación TrackFlow"
+      >
+        Acceder
+      </a>
+    </nav>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-trackflow-50 via-white to-blue-50" aria-label="Hero">
+    <div class="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:flex lg:items-center lg:py-40">
+      <div class="lg:w-1/2">
+        <div class="inline-flex items-center gap-2 rounded-full bg-trackflow-100 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-trackflow-700 mb-6">
+          <span class="inline-block h-2 w-2 rounded-full bg-trackflow-500 animate-pulse" aria-hidden="true"></span>
+          Logística inteligente transfronteriza
+        </div>
+        <h1 class="text-4xl font-extrabold tracking-tight text-trackflow-900 sm:text-5xl lg:text-6xl">
+          TrackFlow
+          <span class="block mt-2 text-trackflow-600">Logística que impulsa tu e-commerce</span>
+        </h1>
+        <p class="mt-6 text-lg leading-relaxed text-gray-600 sm:text-xl max-w-xl">
+          Almacenamos tu inventario, preparamos y empaquetamos tus pedidos, los enviamos a través de una red de
+          <strong class="text-gray-900">8 transportistas</strong> y gestionamos las devoluciones — todo entre
+          <strong class="text-gray-900">Estados Unidos y España</strong>.
+        </p>
+        <div class="mt-10 flex flex-col sm:flex-row gap-4">
+          <a
+            href="application.html"
+            class="inline-flex items-center justify-center rounded-lg bg-trackflow-600 px-8 py-4 text-base font-semibold text-white shadow-lg hover:bg-trackflow-700 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-trackflow-600"
+          >
+            Comienza ahora
+            <svg class="ml-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a
+            href="#capacidades"
+            class="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-8 py-4 text-base font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
+          >
+            Conoce más
+          </a>
+        </div>
+      </div>
+      <div class="mt-16 lg:mt-0 lg:w-1/2 lg:pl-16" aria-hidden="true">
+        <div class="relative">
+          <div class="absolute -inset-4 rounded-3xl bg-gradient-to-r from-trackflow-200 to-blue-200 opacity-40 blur-xl"></div>
+          <div class="relative grid grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-white p-6 shadow-lg">
+              <div class="h-3 w-3 rounded-full bg-green-400 mb-3"></div>
+              <p class="text-2xl font-bold text-trackflow-800">2</p>
+              <p class="text-sm text-gray-500">almacenes</p>
+            </div>
+            <div class="rounded-2xl bg-white p-6 shadow-lg">
+              <div class="h-3 w-3 rounded-full bg-blue-400 mb-3"></div>
+              <p class="text-2xl font-bold text-trackflow-800">8</p>
+              <p class="text-sm text-gray-500">transportistas</p>
+            </div>
+            <div class="rounded-2xl bg-white p-6 shadow-lg">
+              <div class="h-3 w-3 rounded-full bg-purple-400 mb-3"></div>
+              <p class="text-2xl font-bold text-trackflow-800">2</p>
+              <p class="text-sm text-gray-500">países</p>
+            </div>
+            <div class="rounded-2xl bg-white p-6 shadow-lg">
+              <div class="h-3 w-3 rounded-full bg-amber-400 mb-3"></div>
+              <p class="text-2xl font-bold text-trackflow-800">~130</p>
+              <p class="text-sm text-gray-500">empleados</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MÉTRICAS Y COBERTURA ========== -->
+  <section class="py-20 sm:py-28 bg-white" aria-label="Métricas y cobertura">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="text-3xl font-bold tracking-tight text-trackflow-900 sm:text-4xl">
+          Cobertura logística global
+        </h2>
+        <p class="mt-4 text-lg text-gray-600">
+          Operamos en dos continentes con una red consolidada de almacenes, transportistas y procesos.
+        </p>
+      </div>
+
+      <div class="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Fundación -->
+        <article class="rounded-2xl border border-gray-100 bg-gray-50 p-8 text-center" aria-label="Fundación">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-trackflow-100 text-trackflow-600">
+            <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <p class="mt-6 text-4xl font-extrabold text-trackflow-800">2009</p>
+          <p class="mt-2 text-base text-gray-500">Fundada en Los Ángeles</p>
+        </article>
+
+        <!-- Facturación -->
+        <article class="rounded-2xl border border-gray-100 bg-gray-50 p-8 text-center" aria-label="Facturación anual">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-green-600">
+            <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <p class="mt-6 text-4xl font-extrabold text-green-700">~9M €</p>
+          <p class="mt-2 text-base text-gray-500">Facturación anual</p>
+        </article>
+
+        <!-- Empleados -->
+        <article class="rounded-2xl border border-gray-100 bg-gray-50 p-8 text-center" aria-label="Equipo">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blue-100 text-blue-600">
+            <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+            </svg>
+          </div>
+          <p class="mt-6 text-4xl font-extrabold text-blue-700">~130</p>
+          <p class="mt-2 text-base text-gray-500">Empleados</p>
+        </article>
+
+        <!-- Devoluciones -->
+        <article class="rounded-2xl border border-gray-100 bg-gray-50 p-8 text-center" aria-label="Tasa de devoluciones">
+          <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-purple-100 text-purple-600">
+            <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" />
+            </svg>
+          </div>
+          <p class="mt-6 text-4xl font-extrabold text-purple-700">18–25%</p>
+          <p class="mt-2 text-base text-gray-500">Tasa de devoluciones</p>
+        </article>
+      </div>
+
+      <!-- Almacenes y transportistas -->
+      <div class="mt-16 grid grid-cols-1 gap-8 rounded-2xl bg-trackflow-900 p-8 sm:p-12 lg:grid-cols-2">
+        <div>
+          <h3 class="text-xl font-semibold text-white">Almacenes</h3>
+          <ul class="mt-4 space-y-3 text-gray-300">
+            <li class="flex items-start gap-3">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-blue-400" aria-hidden="true"></span>
+              <span><strong class="text-white">Los Ángeles, EE. UU.</strong> — Almacén principal para la costa oeste americana.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-green-400" aria-hidden="true"></span>
+              <span><strong class="text-white">Zaragoza, España</strong> — Hub logístico para Europa.</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xl font-semibold text-white">Red de transportistas</h3>
+          <p class="mt-4 text-sm text-gray-400">8 transportistas en total:</p>
+          <ul class="mt-3 grid grid-cols-2 gap-2 text-sm text-gray-300">
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-blue-400" aria-hidden="true"></span>UPS</li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-yellow-400" aria-hidden="true"></span>FedEx</li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-red-400" aria-hidden="true"></span>DHL</li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-orange-400" aria-hidden="true"></span>MRW</li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-purple-400" aria-hidden="true"></span>SEUR</li>
+            <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-gray-400" aria-hidden="true"></span>+2 transportistas locales</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CAPACIDADES CLAVE ========== -->
+  <section id="capacidades" class="py-20 sm:py-28 bg-gray-50" aria-label="Capacidades clave">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="text-3xl font-bold tracking-tight text-trackflow-900 sm:text-4xl">
+          Capacidades clave
+        </h2>
+        <p class="mt-4 text-lg text-gray-600">
+          Cuatro áreas que cubren toda la cadena logística de tu e-commerce.
+        </p>
+      </div>
+
+      <div class="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Operaciones de Almacén -->
+        <article class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm hover:shadow-md transition-shadow" aria-label="Operaciones de Almacén">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-trackflow-100 text-trackflow-600">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5m8.25 3v6.75m0 0l-3-3m3 3l3-3M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+            </svg>
+          </div>
+          <h3 class="mt-6 text-xl font-semibold text-trackflow-900">Operaciones de Almacén</h3>
+          <p class="mt-3 text-base text-gray-500">
+            Almacenamos tu inventario en Los Ángeles y Zaragoza, preparamos y empaquetamos los pedidos con
+            procesos eficientes de picking y packing.
+          </p>
+          <ul class="mt-5 space-y-2 text-sm text-gray-500">
+            <li class="flex items-start gap-2">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+              Inventario en tiempo real por SKU
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+              Alertas de stock bajo
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+              Dashboard de operaciones
+            </li>
+          </ul>
+        </article>
+
+        <!-- Última Milla -->
+        <article class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm hover:shadow-md transition-shadow" aria-label="Última Milla y Transportistas">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-green-100 text-green-600">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+            </svg>
+          </div>
+          <h3 class="mt-6 text-xl font-semibold text-trackflow-900">Última Milla</h3>
+          <p class="mt-3 text-base text-gray-500">
+            Gestionamos la entrega a través de 8 transportistas (UPS, FedEx, DHL, MRW, SEUR y locales)
+            con seguimiento unificado y selección inteligente.
+          </p>
+          <ul class="mt-5 space-y-2 text-sm text-gray-500">
+            <li class="flex items-start gap-2">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+              Seguimiento en tiempo real
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+              Motor de selección de transportista
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+              Dashboard de rendimiento
+            </li>
+          </ul>
+        </article>
+
+        <!-- Logística Inversa -->
+        <article class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm hover:shadow-md transition-shadow" aria-label="Logística Inversa">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-100 text-purple-600">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" />
+            </svg>
+          </div>
+          <h3 class="mt-6 text-xl font-semibold text-trackflow-900">Logística Inversa</h3>
+          <p class="mt-3 text-base text-gray-500">
+            Gestionamos devoluciones del 18% al 25% del volumen con reglas automáticas, inspección
+            asistida por IA y análisis de patrones.
+          </p>
+          <ul class="mt-5 space-y-2 text-sm text-gray-500">
+            <li class="flex items-start gap-2">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+              Aprobación automática configurable
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+              Inspección asistida por IA
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+              Dashboard de patrones de devolución
+            </li>
+          </ul>
+        </article>
+
+        <!-- Experiencia del Cliente -->
+        <article class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm hover:shadow-md transition-shadow" aria-label="Experiencia del Cliente">
+          <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0011.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155" />
+            </svg>
+          </div>
+          <h3 class="mt-6 text-xl font-semibold text-trackflow-900">Experiencia del Cliente</h3>
+          <p class="mt-3 text-base text-gray-500">
+            Atención multicanal 24/7 para marcas y consumidores finales con agente de IA
+            que resuelve automáticamente el 80% de las consultas.
+          </p>
+          <ul class="mt-5 space-y-2 text-sm text-gray-500">
+            <li class="flex items-start gap-2">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+              Agente de IA de primera línea
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+              Portal de seguimiento público
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+              Análisis de sentimiento
+            </li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== POR QUÉ ELEGIR TRACKFLOW ========== -->
+  <section id="por-que" class="py-20 sm:py-28 bg-white" aria-label="Por qué elegir TrackFlow">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="text-3xl font-bold tracking-tight text-trackflow-900 sm:text-4xl">
+          ¿Por qué elegir TrackFlow?
+        </h2>
+        <p class="mt-4 text-lg text-gray-600">
+          Cada línea de código que escribimos está conectada a un paquete que viaja desde la estantería
+          de un almacén hasta la puerta de alguien.
+        </p>
+      </div>
+
+      <div class="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <article class="rounded-xl border border-gray-100 bg-gray-50 p-6" aria-label="Logística y operaciones físicas">
+          <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-trackflow-100 text-trackflow-600">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12" />
+            </svg>
+          </div>
+          <h3 class="mt-4 text-lg font-semibold text-trackflow-900">Logística y operaciones físicas</h3>
+          <p class="mt-2 text-sm text-gray-500">
+            Cada línea de código está conectada a un paquete que viaja desde la estantería de un almacén
+            hasta la puerta de alguien.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-gray-100 bg-gray-50 p-6" aria-label="Complejidad transfronteriza">
+          <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-green-100 text-green-600">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+            </svg>
+          </div>
+          <h3 class="mt-4 text-lg font-semibold text-trackflow-900">Complejidad transfronteriza</h3>
+          <p class="mt-2 text-sm text-gray-500">
+            Dos países, dos idiomas, dos entornos regulatorios y dos stacks tecnológicos separados que
+            hay que unificar.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-gray-100 bg-gray-50 p-6" aria-label="Ingeniería de datos concreta">
+          <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-purple-100 text-purple-600">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+            </svg>
+          </div>
+          <h3 class="mt-4 text-lg font-semibold text-trackflow-900">Ingeniería de datos</h3>
+          <p class="mt-2 text-sm text-gray-500">
+            Métricas de rendimiento de transportistas, inventario a nivel de SKU, flujos de eventos de
+            envíos y clasificación de devoluciones en dashboards.
+          </p>
+        </article>
+
+        <article class="rounded-xl border border-gray-100 bg-gray-50 p-6" aria-label="Sistemas 24/7">
+          <div class="flex h-12 w-12 items-center justify-center rounded-lg bg-amber-100 text-amber-600">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+            </svg>
+          </div>
+          <h3 class="mt-4 text-lg font-semibold text-trackflow-900">Sistemas 24/7</h3>
+          <p class="mt-2 text-sm text-gray-500">
+            Los clientes no dejan de esperar sus paquetes a las seis de la tarde. Nuestros sistemas
+            están siempre disponibles.
+          </p>
+        </article>
+      </div>
+
+      <!-- Retos de IA -->
+      <div class="mt-16 rounded-2xl bg-gradient-to-br from-trackflow-50 to-blue-50 border border-trackflow-100 p-8 sm:p-12">
+        <div class="mx-auto max-w-3xl text-center">
+          <h3 class="text-2xl font-bold text-trackflow-900">Retos de IA en TrackFlow</h3>
+          <p class="mt-4 text-gray-600">
+            Construimos sistemas inteligentes para gestionar a escala la complejidad del mundo físico.
+          </p>
+        </div>
+        <ul class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <li class="flex items-start gap-3 rounded-xl bg-white p-5 shadow-sm">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-trackflow-100 text-sm font-bold text-trackflow-700">1</span>
+            <span class="text-gray-700">Clasificación del estado de productos devueltos a partir de imágenes</span>
+          </li>
+          <li class="flex items-start gap-3 rounded-xl bg-white p-5 shadow-sm">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-trackflow-100 text-sm font-bold text-trackflow-700">2</span>
+            <span class="text-gray-700">Búsqueda semántica sobre políticas logísticas en dos idiomas</span>
+          </li>
+          <li class="flex items-start gap-3 rounded-xl bg-white p-5 shadow-sm">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-trackflow-100 text-sm font-bold text-trackflow-700">3</span>
+            <span class="text-gray-700">Selección inteligente de transportistas con recomendaciones explicables</span>
+          </li>
+          <li class="flex items-start gap-3 rounded-xl bg-white p-5 shadow-sm">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-trackflow-100 text-sm font-bold text-trackflow-700">4</span>
+            <span class="text-gray-700">Agregador de seguimiento de paquetes en tiempo real que consulta las APIs de 8 transportistas</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA FINAL ========== -->
+  <section class="bg-trackflow-900 py-20" aria-label="Llamada a la acción final">
+    <div class="mx-auto max-w-4xl px-6 text-center">
+      <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        ¿Listo para transformar tu logística?
+      </h2>
+      <p class="mt-6 text-lg text-gray-300">
+        Únete a las marcas que confían en TrackFlow para almacenar, preparar, enviar y gestionar
+        sus devoluciones entre EE. UU. y España.
+      </p>
+      <div class="mt-10">
+        <a
+          href="application.html"
+          class="inline-flex items-center justify-center rounded-lg bg-white px-8 py-4 text-base font-semibold text-trackflow-900 shadow-lg hover:bg-gray-100 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          Acceder a TrackFlow
+          <svg class="ml-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer id="contacto" class="bg-gray-50 border-t border-gray-100" aria-label="Pie de página">
+    <div class="mx-auto max-w-7xl px-6 py-12 sm:py-16">
+      <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Marca -->
+        <div>
+          <a href="/" class="flex items-center gap-2 text-lg font-bold text-trackflow-800" aria-label="TrackFlow inicio">
+            <svg class="h-7 w-7 text-trackflow-600" fill="none" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8.5l9-5.5 9 5.5-9 5.5-9-5.5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 15.5l9 5.5 9-5.5" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 24v-10" />
+            </svg>
+            TrackFlow
+          </a>
+          <p class="mt-4 text-sm text-gray-500">
+            Logística inteligente de última milla y gestión de almacenes entre Estados Unidos y España.
+          </p>
+          <p class="mt-2 text-xs text-gray-400">
+            Fundada en 2009 en Los Ángeles, EE. UU.
+          </p>
+        </div>
+
+        <!-- Oficinas -->
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-900">Almacenes</h3>
+          <ul class="mt-4 space-y-3 text-sm text-gray-500">
+            <li>
+              <p class="font-medium text-gray-700">Los Ángeles</p>
+              <p class="text-gray-400">Estados Unidos</p>
+            </li>
+            <li>
+              <p class="font-medium text-gray-700">Zaragoza</p>
+              <p class="text-gray-400">España</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Equipo directivo -->
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-900">Dirección</h3>
+          <ul class="mt-4 space-y-3 text-sm text-gray-500">
+            <li>
+              <p class="font-medium text-gray-700">Thomas Harry</p>
+              <p class="text-gray-400">CEO &amp; Fundador</p>
+            </li>
+            <li>
+              <p class="font-medium text-gray-700">Andrés Kim</p>
+              <p class="text-gray-400">CTO</p>
+            </li>
+            <li>
+              <p class="font-medium text-gray-700">Ana Whitfield</p>
+              <p class="text-gray-400">Operaciones de Almacén</p>
+            </li>
+            <li>
+              <p class="font-medium text-gray-700">Carlos Vega</p>
+              <p class="text-gray-400">Última Milla y Transportistas</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Acceso rápido -->
+        <div>
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-900">Acceso</h3>
+          <ul class="mt-4 space-y-3 text-sm">
+            <li>
+              <a href="application.html" class="font-semibold text-trackflow-600 hover:text-trackflow-700 transition-colors">
+                Aplicación →
+              </a>
+            </li>
+            <li>
+              <a href="#capacidades" class="text-gray-500 hover:text-gray-900 transition-colors">Capacidades</a>
+            </li>
+            <li>
+              <a href="#por-que" class="text-gray-500 hover:text-gray-900 transition-colors">Por qué TrackFlow</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 border-t border-gray-200 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-gray-400">
+          &copy; 2024 TrackFlow. Todos los derechos reservados.
+        </p>
+        <p class="text-xs text-gray-400">
+          TrackFlow Tech — Unidad interna de ingeniería e IA
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
