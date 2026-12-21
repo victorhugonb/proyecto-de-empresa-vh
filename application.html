@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TrackFlow — Solicita servicios logísticos de última milla y gestión de almacenes entre EE. UU. y España." />
+  <title>TrackFlow — Solicitud de servicios logísticos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            trackflow: {
+              50:  '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e3a5f',
+              900: '#0f1d2f',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-900 antialiased">
+
+  <!-- ========== HEADER (coherente con index.html) ========== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100" aria-label="Encabezado principal">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4" aria-label="Navegación principal">
+      <a href="index.html" class="flex items-center gap-2 text-xl font-bold text-trackflow-800" aria-label="TrackFlow — volver al inicio">
+        <svg class="h-8 w-8 text-trackflow-600" fill="none" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8.5l9-5.5 9 5.5-9 5.5-9-5.5z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 15.5l9 5.5 9-5.5" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 24v-10" />
+        </svg>
+        TrackFlow
+      </a>
+      <div class="flex items-center gap-4">
+        <span class="hidden sm:inline text-sm text-gray-500">Solicitud de servicios</span>
+        <a
+          href="index.html"
+          class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
+        >
+          Volver
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ========== MAIN ========== -->
+  <main class="mx-auto max-w-3xl px-6 py-12 sm:py-16" aria-label="Formulario de solicitud de servicios logísticos">
+
+    <!-- Encabezado del formulario -->
+    <div class="text-center mb-12">
+      <h1 class="text-3xl font-bold tracking-tight text-trackflow-900 sm:text-4xl">
+        Solicitud de servicios logísticos
+      </h1>
+      <p class="mt-4 text-lg text-gray-600">
+        Cuéntanos sobre tu e-commerce y te mostraremos cómo TrackFlow puede
+        almacenar, preparar, enviar y gestionar tus devoluciones entre
+        <strong class="text-gray-900">Estados Unidos y España</strong>.
+      </p>
+    </div>
+
+    <!-- Contenedor para mensajes de error y éxito -->
+    <div id="form-messages" role="alert" aria-live="polite" class="mb-8">
+      <!-- Los mensajes se inyectarán dinámicamente desde validation.js -->
+    </div>
+
+    <!-- ========== FORMULARIO ========== -->
+    <form id="trackflow-form" novalidate class="space-y-10">
+
+      <!-- ===== SECCIÓN 1: Datos de contacto y marca ===== -->
+      <fieldset class="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm">
+        <legend class="text-xl font-semibold text-trackflow-800 px-1">
+          <span class="flex items-center gap-2">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-trackflow-100 text-sm font-bold text-trackflow-700">1</span>
+            Datos de contacto y marca
+          </span>
+        </legend>
+        <p class="mt-4 mb-6 text-sm text-gray-500">Información básica sobre tu empresa y la persona de contacto.</p>
+
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <!-- Nombre completo -->
+          <div class="sm:col-span-2">
+            <label for="nombre-completo" class="block text-sm font-medium text-gray-700 mb-1">
+              Nombre completo <span class="text-red-500" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="nombre-completo"
+              name="nombre_completo"
+              required
+              placeholder="Ej. Ana López"
+              class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 shadow-sm focus:border-trackflow-500 focus:ring-2 focus:ring-trackflow-500/20 focus:outline-none transition-colors"
+              aria-describedby="error-nombre-completo"
+            />
+            <p id="error-nombre-completo" class="mt-1 text-sm text-red-600 hidden" role="alert"></p>
+          </div>
+
+          <!-- Correo corporativo -->
+          <div>
+            <label for="correo" class="block text-sm font-medium text-gray-700 mb-1">
+              Correo corporativo <span class="text-red-500" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="email"
+              id="correo"
+              name="correo"
+              required
+              placeholder="tu@empresa.com"
+              class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 shadow-sm focus:border-trackflow-500 focus:ring-2 focus:ring-trackflow-500/20 focus:outline-none transition-colors"
+              aria-describedby="error-correo"
+            />
+            <p id="error-correo" class="mt-1 text-sm text-red-600 hidden" role="alert"></p>
+          </div>
+
+          <!-- Teléfono -->
+          <div>
+            <label for="telefono" class="block text-sm font-medium text-gray-700 mb-1">
+              Teléfono <span class="text-red-500" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="tel"
+              id="telefono"
+              name="telefono"
+              required
+              placeholder="+1 555 123 4567"
+              class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 shadow-sm focus:border-trackflow-500 focus:ring-2 focus:ring-trackflow-500/20 focus:outline-none transition-colors"
+              aria-describedby="error-telefono"
+            />
+            <p id="error-telefono" class="mt-1 text-sm text-red-600 hidden" role="alert"></p>
+          </div>
+
+          <!-- Nombre de la marca / e-commerce -->
+          <div class="sm:col-span-2">
+            <label for="marca" class="block text-sm font-medium text-gray-700 mb-1">
+              Nombre de la marca / e-commerce <span class="text-red-500" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="marca"
+              name="marca"
+              required
+              placeholder="Ej. MiTienda Online"
+              class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 shadow-sm focus:border-trackflow-500 focus:ring-2 focus:ring-trackflow-500/20 focus:outline-none transition-colors"
+              aria-describedby="error-marca"
+            />
+            <p id="error-marca" class="mt-1 text-sm text-red-600 hidden" role="alert"></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- ===== SECCIÓN 2: Operación logística ===== -->
+      <fieldset class="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm">
+        <legend class="text-xl font-semibold text-trackflow-800 px-1">
+          <span class="flex items-center gap-2">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-trackflow-100 text-sm font-bold text-trackflow-700">2</span>
+            Operación logística
+          </span>
+        </legend>
+        <p class="mt-4 mb-6 text-sm text-gray-500">Detalles sobre tu operación actual y necesidades logísticas.</p>
+
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <!-- Mercado principal -->
+          <div>
+            <label for="mercado" class="block text-sm font-medium text-gray-700 mb-1">
+              Mercado principal <span class="text-red-500" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="mercado"
+              name="mercado"
+              required
+              class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 shadow-sm focus:border-trackflow-500 focus:ring-2 focus:ring-trackflow-500/20 focus:outline-none transition-colors"
+              aria-describedby="error-mercado"
+            >
+              <option value="" disabled selected>Selecciona un mercado</option>
+              <option value="Estados Unidos">Estados Unidos</option>
+              <option value="España">España</option>
+              <option value="Ambos">Ambos</option>
+            </select>
+            <p id="error-mercado" class="mt-1 text-sm text-red-600 hidden" role="alert"></p>
+          </div>
+
+          <!-- Almacén de referencia -->
+          <div>
+            <label for="almacen" class="block text-sm font-medium text-gray-700 mb-1">
+              Almacén de referencia <span class="text-red-500" aria-hidden="true">*</span>
+            </label>
+            <select
+              id="almacen"
+              name="almacen"
+              required
+              class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 shadow-sm focus:border-trackflow-500 focus:ring-2 focus:ring-trackflow-500/20 focus:outline-none transition-colors"
+              aria-describedby="error-almacen"
+            >
+              <option value="" disabled selected>Selecciona un almacén</option>
+              <option value="Los Ángeles">Los Ángeles</option>
+              <option value="Zaragoza">Zaragoza</option>
+              <option value="Ambos">Ambos</option>
+            </select>
+            <p id="error-almacen" class="mt-1 text-sm text-red-600 hidden" role="alert"></p>
+          </div>
+
+          <!-- Volumen mensual estimado de pedidos -->
+          <div>
+            <label for="volumen-pedidos" class="block text-sm font-medium text-gray-700 mb-1">
+              Volumen mensual estimado de pedidos <span class="text-red-500" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="number"
+              id="volumen-pedidos"
+              name="volumen_pedidos"
+              required
+              min="0"
+              placeholder="Ej. 5000"
+              class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 shadow-sm focus:border-trackflow-500 focus:ring-2 focus:ring-trackflow-500/20 focus:outline-none transition-colors"
+              aria-describedby="error-volumen-pedidos"
+            />
+            <p id="error-volumen-pedidos" class="mt-1 text-sm text-red-600 hidden" role="alert"></p>
+          </div>
+
+          <!-- Porcentaje estimado de devoluciones -->
+          <div>
+            <label for="porcentaje-devoluciones" class="block text-sm font-medium text-gray-700 mb-1">
+              % estimado de devoluciones <span class="text-red-500" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="number"
+              id="porcentaje-devoluciones"
+              name="porcentaje_devoluciones"
+              required
+              min="0"
+              max="100"
+              placeholder="Ej. 20"
+              class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 shadow-sm focus:border-trackflow-500 focus:ring-2 focus:ring-trackflow-500/20 focus:outline-none transition-colors"
+              aria-describedby="error-porcentaje-devoluciones"
+            />
+            <p id="error-porcentaje-devoluciones" class="mt-1 text-sm text-red-600 hidden" role="alert"></p>
+          </div>
+
+          <!-- Fecha deseada de inicio -->
+          <div class="sm:col-span-2">
+            <label for="fecha-inicio" class="block text-sm font-medium text-gray-700 mb-1">
+              Fecha deseada de inicio <span class="text-red-500" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="date"
+              id="fecha-inicio"
+              name="fecha_inicio"
+              required
+              class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 shadow-sm focus:border-trackflow-500 focus:ring-2 focus:ring-trackflow-500/20 focus:outline-none transition-colors"
+              aria-describedby="error-fecha-inicio"
+            />
+            <p id="error-fecha-inicio" class="mt-1 text-sm text-red-600 hidden" role="alert"></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- ===== SECCIÓN 3: Servicios y transportistas de interés ===== -->
+      <fieldset class="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm">
+        <legend class="text-xl font-semibold text-trackflow-800 px-1">
+          <span class="flex items-center gap-2">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-trackflow-100 text-sm font-bold text-trackflow-700">3</span>
+            Servicios y transportistas de interés
+          </span>
+        </legend>
+        <p class="mt-4 mb-6 text-sm text-gray-500">Selecciona los servicios que necesita tu e-commerce.</p>
+
+        <!-- Servicios (checkboxes) -->
+        <div class="space-y-4">
+          <p class="text-sm font-medium text-gray-700">Servicios solicitados <span class="text-red-500" aria-hidden="true">*</span></p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Operaciones de Almacén -->
+            <label for="servicio-almacen" class="flex items-start gap-3 rounded-lg border border-gray-200 p-4 cursor-pointer hover:bg-trackflow-50 hover:border-trackflow-300 transition-colors has-checked:bg-trackflow-50 has-checked:border-trackflow-500">
+              <input
+                type="checkbox"
+                id="servicio-almacen"
+                name="servicios_interes"
+                value="Operaciones de Almacén"
+                class="mt-1 h-4 w-4 rounded border-gray-300 text-trackflow-600 focus:ring-trackflow-500"
+              />
+              <div>
+                <span class="block text-sm font-medium text-gray-900">Operaciones de Almacén</span>
+                <span class="block text-xs text-gray-500 mt-0.5">Almacenamiento, picking, packing y gestión de inventario en Los Ángeles o Zaragoza.</span>
+              </div>
+            </label>
+
+            <!-- Última Milla -->
+            <label for="servicio-ultima-milla" class="flex items-start gap-3 rounded-lg border border-gray-200 p-4 cursor-pointer hover:bg-trackflow-50 hover:border-trackflow-300 transition-colors has-checked:bg-trackflow-50 has-checked:border-trackflow-500">
+              <input
+                type="checkbox"
+                id="servicio-ultima-milla"
+                name="servicios_interes"
+                value="Última Milla"
+                class="mt-1 h-4 w-4 rounded border-gray-300 text-trackflow-600 focus:ring-trackflow-500"
+              />
+              <div>
+                <span class="block text-sm font-medium text-gray-900">Última Milla</span>
+                <span class="block text-xs text-gray-500 mt-0.5">Envíos con UPS, FedEx, DHL, MRW, SEUR y transportistas locales.</span>
+              </div>
+            </label>
+
+            <!-- Logística Inversa -->
+            <label for="servicio-logistica-inversa" class="flex items-start gap-3 rounded-lg border border-gray-200 p-4 cursor-pointer hover:bg-trackflow-50 hover:border-trackflow-300 transition-colors has-checked:bg-trackflow-50 has-checked:border-trackflow-500">
+              <input
+                type="checkbox"
+                id="servicio-logistica-inversa"
+                name="servicios_interes"
+                value="Logística Inversa"
+                class="mt-1 h-4 w-4 rounded border-gray-300 text-trackflow-600 focus:ring-trackflow-500"
+              />
+              <div>
+                <span class="block text-sm font-medium text-gray-900">Logística Inversa</span>
+                <span class="block text-xs text-gray-500 mt-0.5">Gestión de devoluciones, inspección asistida por IA y análisis de patrones.</span>
+              </div>
+            </label>
+
+            <!-- Experiencia del Cliente -->
+            <label for="servicio-experiencia" class="flex items-start gap-3 rounded-lg border border-gray-200 p-4 cursor-pointer hover:bg-trackflow-50 hover:border-trackflow-300 transition-colors has-checked:bg-trackflow-50 has-checked:border-trackflow-500">
+              <input
+                type="checkbox"
+                id="servicio-experiencia"
+                name="servicios_interes"
+                value="Experiencia del Cliente"
+                class="mt-1 h-4 w-4 rounded border-gray-300 text-trackflow-600 focus:ring-trackflow-500"
+              />
+              <div>
+                <span class="block text-sm font-medium text-gray-900">Experiencia del Cliente</span>
+                <span class="block text-xs text-gray-500 mt-0.5">Atención multicanal, agente de IA, portal de seguimiento y análisis de sentimiento.</span>
+              </div>
+            </label>
+          </div>
+          <p id="error-servicios" class="text-sm text-red-600 hidden" role="alert"></p>
+        </div>
+      </fieldset>
+
+      <!-- ===== SECCIÓN 4: Notas adicionales ===== -->
+      <fieldset class="rounded-2xl border border-gray-200 bg-white p-6 sm:p-8 shadow-sm">
+        <legend class="text-xl font-semibold text-trackflow-800 px-1">
+          <span class="flex items-center gap-2">
+            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-trackflow-100 text-sm font-bold text-trackflow-700">4</span>
+            Notas adicionales
+          </span>
+        </legend>
+        <p class="mt-4 mb-6 text-sm text-gray-500">Cualquier otra información que quieras compartir con nosotros.</p>
+
+        <div>
+          <label for="notas" class="block text-sm font-medium text-gray-700 mb-1">
+            Comentarios o requisitos especiales
+          </label>
+          <textarea
+            id="notas"
+            name="notas"
+            rows="4"
+            placeholder="Ej. Necesitamos integración con nuestro ERP, volúmenes estacionales, requisitos de etiquetado personalizado..."
+            class="block w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 shadow-sm focus:border-trackflow-500 focus:ring-2 focus:ring-trackflow-500/20 focus:outline-none transition-colors resize-y"
+          ></textarea>
+        </div>
+      </fieldset>
+
+      <!-- ===== ACCIONES ===== -->
+      <div class="flex flex-col-reverse sm:flex-row gap-4 sm:justify-end">
+        <button
+          type="reset"
+          class="inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-6 py-3 text-base font-semibold text-gray-700 shadow-sm hover:bg-gray-50 hover:border-gray-400 transition-colors focus:outline-none focus:ring-2 focus:ring-trackflow-500/20"
+        >
+          <svg class="mr-2 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182" />
+          </svg>
+          Limpiar formulario
+        </button>
+        <button
+          type="submit"
+          class="inline-flex items-center justify-center rounded-lg bg-trackflow-600 px-8 py-3 text-base font-semibold text-white shadow-lg hover:bg-trackflow-700 transition-colors focus:outline-none focus:ring-2 focus:ring-trackflow-500/20"
+        >
+          Enviar solicitud
+          <svg class="ml-2 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+          </svg>
+        </button>
+      </div>
+    </form>
+
+  </main>
+
+  <!-- ========== FOOTER (coherente con index.html) ========== -->
+  <footer class="bg-white border-t border-gray-100" aria-label="Pie de página">
+    <div class="mx-auto max-w-7xl px-6 py-10 sm:py-12">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <svg class="h-6 w-6 text-trackflow-600" fill="none" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8.5l9-5.5 9 5.5-9 5.5-9-5.5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15.5l9 5.5 9-5.5" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 24v-10" />
+          </svg>
+          <span class="text-sm font-bold text-trackflow-800">TrackFlow</span>
+          <span class="text-xs text-gray-400 ml-2">— Logística inteligente transfronteriza</span>
+        </div>
+        <div class="flex items-center gap-6 text-xs text-gray-400">
+          <a href="index.html" class="hover:text-gray-600 transition-colors">Volver al inicio</a>
+          <span>Fundada en 2009 · Los Ángeles, EE. UU.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== VALIDATION JS ========== -->
+  <script src="validation.js" defer></script>
+
+</body>
+</html>
